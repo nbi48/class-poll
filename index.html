@@ -1,717 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Class Replacement Availability Poll</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Smooth custom scrollbar and transitions */
-        html {
-            scroll-behavior: smooth;
-        }
-        .option-card input:checked + div {
-            border-color: #4f46e5;
-            background-color: #eef2ff;
-            box-shadow: 0 0 0 1px #4f46e5;
-        }
-        .option-card input:checked + div .check-indicator {
-            background-color: #4f46e5;
-            border-color: #4f46e5;
-            color: white;
-        }
-        .option-card input:checked + div .check-icon {
-            opacity: 1;
-            transform: scale(1);
-        }
-        .check-icon {
-            opacity: 0;
-            transform: scale(0.5);
-            transition: all 0.15s ease-in-out;
-        }
-        .progress-bar-fill {
-            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        /* Subtle toast animation */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .toast-animate {
-            animation: slideUp 0.25s ease-out forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Replacement Availability Poll</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .option-card input:checked + div {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1e40af;
+    }
+    .option-card input:checked + div .check-box {
+      border-color: #2563eb;
+      background-color: #2563eb;
+    }
+    .option-card input:checked + div .check-box svg {
+      opacity: 1;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Top Header & Navigation Banner -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white shadow-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </span>
-                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Class Replacement Poll</h1>
-                    </div>
-                </div>
-
-                <!-- View Toggle Tabs -->
-                <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start sm:self-auto" role="tablist">
-                    <button id="tab-vote" type="button" onclick="switchTab('vote')"
-                        class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm">
-                        Vote
-                    </button>
-                    <button id="tab-results" type="button" onclick="switchTab('results')"
-                        class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-                        Live Results
-                        <span id="badge-count" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">0</span>
-                    </button>
-                </div>
-            </div>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+  <!-- Sticky Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
         </div>
-    </header>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">
+          Class Replacement Poll
+        </h1>
+      </div>
 
-    <!-- Main Content Container -->
-    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-grow">
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button
+          id="tab-vote"
+          type="button"
+          class="px-3.5 py-1.5 text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm"
+        >
+          Vote
+        </button>
+        <button
+          id="tab-results"
+          type="button"
+          class="px-3.5 py-1.5 text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+        >
+          Live Results
+          <span
+            id="voter-count-badge"
+            class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-blue-100 text-blue-700"
+          >
+            0
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-        <!-- Intro / Instructions Card (Always visible at top) -->
-        <section class="bg-gradient-to-br from-indigo-50 via-white to-sky-50 border border-indigo-100 rounded-2xl p-5 sm:p-6 mb-6 shadow-sm">
-            <div class="flex items-start gap-3">
-                <div class="flex-shrink-0 mt-0.5 text-indigo-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    Our lecturer needs to reschedule three classes and is open to any time on the dates below. Since some of us have clashes during our usual 6–9 PM slot, 9 AM–12 PM and 2–5 PM options are included. Select all slots you are free. If some of us can't make it in person, the session may be held online.
-                </p>
-            </div>
-            <!-- Status indicator for connection -->
-            <div class="mt-4 pt-3 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                <span id="sync-status" class="inline-flex items-center gap-1.5 font-medium">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    Connecting to live poll...
-                </span>
-                <span>Multiple selections allowed per class</span>
-            </div>
-        </section>
-
-        <!-- ==================== VOTE VIEW ==================== -->
-        <section id="view-vote" class="space-y-6">
-            <form id="poll-form" onsubmit="handleVoteSubmit(event)" class="space-y-6">
-
-                <!-- Student Name Input Card -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                    <label for="student-name" class="block text-sm font-bold text-slate-900 mb-1">
-                        Your Name <span class="text-rose-500">*</span>
-                    </label>
-                    <p class="text-xs text-slate-500 mb-3">Submitting again with the same name will update your previous vote.</p>
-                    <input
-                        type="text"
-                        id="student-name"
-                        required
-                        placeholder="e.g., Nur Ain, Amir, Siti..."
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow text-base"
-                    />
-                </div>
-
-                <!-- Dynamic Poll Sections Container -->
-                <div id="polls-container" class="space-y-6">
-                    <!-- Populated via JS -->
-                </div>
-
-                <!-- Optional Comments / Clash Notes -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                    <label for="student-comment" class="block text-sm font-bold text-slate-900 mb-1">
-                        Comments or Clash Notes <span class="text-slate-400 font-normal">(Optional)</span>
-                    </label>
-                    <p class="text-xs text-slate-500 mb-3">Let everyone know if you have specific classes clashing or prefer online for certain dates.</p>
-                    <textarea
-                        id="student-comment"
-                        rows="3"
-                        placeholder="e.g., I have another lecture on Tuesdays 6–9 PM, okay with online if needed."
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow text-sm sm:text-base resize-y"
-                    ></textarea>
-                </div>
-
-                <!-- Submit Button Bar -->
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                    <div class="text-xs sm:text-sm text-slate-500 text-center sm:text-left">
-                        Make sure you've selected your available slots for all three classes.
-                    </div>
-                    <button
-                        id="submit-btn"
-                        type="submit"
-                        class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>Submit Vote</span>
-                    </button>
-                </div>
-            </form>
-        </section>
-
-        <!-- ==================== LIVE RESULTS VIEW ==================== -->
-        <section id="view-results" class="hidden space-y-6">
-
-            <!-- Summary Action Header -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Live Poll Results</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">
-                        Total respondents: <span id="total-respondents" class="font-bold text-indigo-600">0</span>
-                    </p>
-                </div>
-                <button
-                    type="button"
-                    onclick="copyLecturerSummary()"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold rounded-xl shadow-sm transition-all"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                    </svg>
-                    Copy Summary for Lecturer
-                </button>
-            </div>
-
-            <!-- Dynamic Results Cards Container -->
-            <div id="results-container" class="space-y-6">
-                <!-- Populated via JS -->
-            </div>
-
-            <!-- Comments & Clash Notes Section -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                    </svg>
-                    Classmate Comments & Clash Notes
-                </h3>
-                <div id="comments-list" class="space-y-3">
-                    <p class="text-sm text-slate-400 italic">No comments yet.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
-        Class Replacement Availability Poll &bull; Updates live for all classmates
-    </footer>
-
-    <!-- Custom Toast / Message Box (Replaces alert()) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
-        <div id="toast-inner" class="toast-animate flex items-center gap-2.5 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900 max-w-[90vw]">
-            <span id="toast-message"></span>
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Intro Box -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-6">
+      <div class="flex items-start gap-3">
+        <div class="text-blue-600 mt-0.5 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
         </div>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Our lecturer needs to reschedule three classes and is open to any time on the dates below.
+          Since some of us have clashes during our usual 6–9 PM slot, 9 AM–12 PM and 2–5 PM options
+          are included. Select all slots you are free. If some of us can't make it in person, the
+          session may be held online.
+        </p>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+        <div id="sync-status" class="flex items-center gap-2 text-amber-600">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Connecting to Firebase...</span>
+        </div>
+        <span class="text-slate-400">Multiple selections allowed per class</span>
+      </div>
     </div>
 
-    <!-- Main Application & Firebase Module Script -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <!-- Alert Banner -->
+    <div id="status-banner" class="hidden mb-6 rounded-xl px-4 py-3 text-sm font-medium border"></div>
 
-        // ==================== POLL DATA DEFINITION ====================
-        const POLLS = [
-            {
-                id: 'dec25',
-                shortTitle: 'Fri, Dec 25 Class',
-                title: 'Poll 1: Replacement for Fri, Dec 25 Class',
-                options: [
-                    'Mon, Dec 28 – 9 AM–12 PM',
-                    'Mon, Dec 28 – 2–5 PM',
-                    'Mon, Dec 28 – 6–9 PM',
-                    'Tue, Dec 29 – 9 AM–12 PM',
-                    'Tue, Dec 29 – 2–5 PM',
-                    'Tue, Dec 29 – 6–9 PM',
-                    'Wed, Dec 30 – 9 AM–12 PM',
-                    'Wed, Dec 30 – 2–5 PM',
-                    'Wed, Dec 30 – 6–9 PM',
-                    'None / Prefer online'
-                ]
-            },
-            {
-                id: 'jan1',
-                shortTitle: 'Fri, Jan 1 Class',
-                title: 'Poll 2: Replacement for Fri, Jan 1 Class',
-                options: [
-                    'Mon, Jan 4 – 9 AM–12 PM',
-                    'Mon, Jan 4 – 2–5 PM',
-                    'Mon, Jan 4 – 6–9 PM',
-                    'Tue, Jan 5 – 9 AM–12 PM',
-                    'Tue, Jan 5 – 2–5 PM',
-                    'Tue, Jan 5 – 6–9 PM',
-                    'Wed, Jan 6 – 9 AM–12 PM',
-                    'Wed, Jan 6 – 2–5 PM',
-                    'Wed, Jan 6 – 6–9 PM',
-                    'None / Prefer online'
-                ]
-            },
-            {
-                id: 'jan15',
-                shortTitle: 'Fri, Jan 15 Class',
-                title: 'Poll 3: Replacement for Fri, Jan 15 Class',
-                options: [
-                    'Tue, Jan 12 – 9 AM–12 PM',
-                    'Tue, Jan 12 – 2–5 PM',
-                    'Tue, Jan 12 – 6–9 PM',
-                    'Wed, Jan 13 – 9 AM–12 PM',
-                    'Wed, Jan 13 – 2–5 PM',
-                    'Wed, Jan 13 – 6–9 PM',
-                    'Thu, Jan 14 – 9 AM–12 PM',
-                    'Thu, Jan 14 – 2–5 PM',
-                    'Thu, Jan 14 – 6–9 PM',
-                    'None / Prefer online'
-                ]
+    <!-- VOTE VIEW -->
+    <section id="view-vote">
+      <form id="poll-form" class="space-y-6">
+        <!-- Name Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <label for="voter-name" class="block text-sm font-bold text-slate-900">
+            Your Name <span class="text-red-500">*</span>
+          </label>
+          <p class="text-xs text-slate-500 mt-1 mb-3">
+            Submitting again with the same name will update your previous vote.
+          </p>
+          <input
+            type="text"
+            id="voter-name"
+            required
+            placeholder="e.g., Nur Ain, Amir, Siti..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
+
+        <!-- Polls Container -->
+        <div id="polls-container" class="space-y-6"></div>
+
+        <!-- Submit Button -->
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full sm:w-auto px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Submit Availability
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="hidden space-y-6">
+      <div id="results-container" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Your Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAXnbfxcLGx1ydLY1_yEFGi_L0nKmlf_18",
+      authDomain: "class-poll-94f3c.firebaseapp.com",
+      projectId: "class-poll-94f3c",
+      storageBucket: "class-poll-94f3c.firebasestorage.app",
+      messagingSenderId: "205446802414",
+      appId: "1:205446802414:web:4aa4dafd8c7e7501d5fcff",
+    };
+
+    const POLLS = [
+      {
+        id: "poll1",
+        title: "Poll 1: Replacement for Fri, Dec 25 Class",
+        options: [
+          "Mon, Dec 28 – 9 AM–12 PM",
+          "Mon, Dec 28 – 2–5 PM",
+          "Mon, Dec 28 – 6–9 PM",
+          "Tue, Dec 29 – 9 AM–12 PM",
+          "Tue, Dec 29 – 2–5 PM",
+          "Tue, Dec 29 – 6–9 PM",
+          "Wed, Dec 30 – 9 AM–12 PM",
+          "Wed, Dec 30 – 2–5 PM",
+          "Wed, Dec 30 – 6–9 PM",
+          "None / Prefer online",
+        ],
+      },
+      {
+        id: "poll2",
+        title: "Poll 2: Replacement for Fri, Jan 1 Class",
+        options: [
+          "Mon, Jan 4 – 9 AM–12 PM",
+          "Mon, Jan 4 – 2–5 PM",
+          "Mon, Jan 4 – 6–9 PM",
+          "Tue, Jan 5 – 9 AM–12 PM",
+          "Tue, Jan 5 – 2–5 PM",
+          "Tue, Jan 5 – 6–9 PM",
+          "Wed, Jan 6 – 9 AM–12 PM",
+          "Wed, Jan 6 – 2–5 PM",
+          "Wed, Jan 6 – 6–9 PM",
+          "None / Prefer online",
+        ],
+      },
+      {
+        id: "poll3",
+        title: "Poll 3: Replacement for Fri, Jan 15 Class",
+        options: [
+          "Tue, Jan 12 – 9 AM–12 PM",
+          "Tue, Jan 12 – 2–5 PM",
+          "Tue, Jan 12 – 6–9 PM",
+          "Wed, Jan 13 – 9 AM–12 PM",
+          "Wed, Jan 13 – 2–5 PM",
+          "Wed, Jan 13 – 6–9 PM",
+          "Thu, Jan 14 – 9 AM–12 PM",
+          "Thu, Jan 14 – 2–5 PM",
+          "Thu, Jan 14 – 6–9 PM",
+          "None / Prefer online",
+        ],
+      },
+    ];
+
+    // Initialize Firebase & Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const votesRef = collection(db, "class_poll_votes");
+
+    let allVotes = [];
+
+    // DOM Elements
+    const tabVote = document.getElementById("tab-vote");
+    const tabResults = document.getElementById("tab-results");
+    const viewVote = document.getElementById("view-vote");
+    const viewResults = document.getElementById("view-results");
+    const pollsContainer = document.getElementById("polls-container");
+    const resultsContainer = document.getElementById("results-container");
+    const voterCountBadge = document.getElementById("voter-count-badge");
+    const syncStatus = document.getElementById("sync-status");
+    const statusBanner = document.getElementById("status-banner");
+    const pollForm = document.getElementById("poll-form");
+    const voterNameInput = document.getElementById("voter-name");
+    const submitBtn = document.getElementById("submit-btn");
+
+    // Render Vote Form
+    function renderPollForm() {
+      pollsContainer.innerHTML = POLLS.map((poll) => {
+        const regularOptions = poll.options.slice(0, -1);
+        const onlineOption = poll.options[poll.options.length - 1];
+
+        const makeCard = (option, isWide = false) => `
+          <label class="option-card cursor-pointer block ${isWide ? "sm:col-span-3" : ""}">
+            <input type="checkbox" name="${poll.id}" value="${option}" class="sr-only" />
+            <div class="flex items-center gap-3 px-3.5 py-3 rounded-xl border ${
+              isWide ? "border-dashed border-slate-300 bg-slate-50/70" : "border-slate-200 bg-white"
+            } hover:border-blue-300 transition text-sm font-medium text-slate-700">
+              <span class="check-box w-4 h-4 rounded border border-slate-300 flex items-center justify-center shrink-0 transition bg-white">
+                <svg class="w-3 h-3 text-white opacity-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span>${option}</span>
+            </div>
+          </label>
+        `;
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-base font-bold text-slate-900">${poll.title}</h2>
+              <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                Select all free slots
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${regularOptions.map((opt) => makeCard(opt)).join("")}
+              ${makeCard(onlineOption, true)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Render Live Results
+    function renderResults() {
+      voterCountBadge.textContent = allVotes.length;
+
+      if (allVotes.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+            <p class="text-slate-500 text-sm">No responses yet. Be the first to vote!</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = POLLS.map((poll) => {
+        const counts = {};
+        const votersByOption = {};
+        poll.options.forEach((opt) => {
+          counts[opt] = 0;
+          votersByOption[opt] = [];
+        });
+
+        allVotes.forEach((vote) => {
+          const selected = vote[poll.id] || [];
+          selected.forEach((opt) => {
+            if (counts[opt] !== undefined) {
+              counts[opt]++;
+              votersByOption[opt].push(vote.name);
             }
-        ];
+          });
+        });
 
-        // Global state
-        let allVotes = [];
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let appId = 'default-app-id';
-        let isFirebaseReady = false;
+        const maxVotes = Math.max(
+          ...poll.options.slice(0, -1).map((opt) => counts[opt]),
+          0
+        );
 
-        // ==================== UI RENDERING ====================
-        function renderVoteForm() {
-            const container = document.getElementById('polls-container');
-            container.innerHTML = POLLS.map((poll, pollIndex) => `
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">${poll.title}</h2>
-                        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Select all free slots</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                        ${poll.options.map((opt, optIdx) => {
-                            const isOnline = opt === 'None / Prefer online';
-                            const inputId = `${poll.id}-opt-${optIdx}`;
-                            return `
-                                <label for="${inputId}" class="option-card cursor-pointer select-none ${isOnline ? 'sm:col-span-2 md:col-span-3' : ''}">
-                                    <input
-                                        type="checkbox"
-                                        id="${inputId}"
-                                        name="${poll.id}"
-                                        value="${escapeHtml(opt)}"
-                                        class="sr-only"
-                                        onchange="handleOptionToggle('${poll.id}', ${isOnline}, this)"
-                                    />
-                                    <div class="flex items-center gap-3 p-3 rounded-xl border ${isOnline ? 'border-dashed border-slate-300 bg-slate-50/70' : 'border-slate-200 bg-white'} hover:border-indigo-300 transition-all h-full">
-                                        <span class="check-indicator flex-shrink-0 w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center transition-colors">
-                                            <svg class="check-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                            </svg>
-                                        </span>
-                                        <span class="text-xs sm:text-sm font-medium ${isOnline ? 'text-slate-600' : 'text-slate-800'} leading-snug">
-                                            ${opt}
-                                        </span>
-                                    </div>
-                                </label>
-                            `;
-                        }).join('')}
-                    </div>
+        const rows = poll.options
+          .map((opt) => {
+            const count = counts[opt];
+            const pct = allVotes.length ? Math.round((count / allVotes.length) * 100) : 0;
+            const isTop = maxVotes > 0 && count === maxVotes && opt !== "None / Prefer online";
+            const votersList = votersByOption[opt].join(", ");
+
+            return `
+              <div class="p-3 rounded-xl border ${
+                isTop ? "border-emerald-300 bg-emerald-50/60" : "border-slate-100 bg-slate-50/50"
+              }">
+                <div class="flex items-center justify-between gap-2 text-sm mb-1.5">
+                  <div class="flex items-center gap-2 font-medium ${
+                    isTop ? "text-emerald-900" : "text-slate-800"
+                  }">
+                    <span>${opt}</span>
+                    ${
+                      isTop
+                        ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-800">Top Pick</span>`
+                        : ""
+                    }
+                  </div>
+                  <span class="text-xs font-semibold text-slate-600 shrink-0">
+                    ${count} vote${count === 1 ? "" : "s"} (${pct}%)
+                  </span>
                 </div>
-            `).join('');
-        }
-
-        // If "None / Prefer online" is checked, uncheck other time slots for that poll (and vice versa)
-        window.handleOptionToggle = function(pollId, isOnlineOption, checkbox) {
-            if (!checkbox.checked) return;
-            const inputs = document.querySelectorAll(`input[name="${pollId}"]`);
-            inputs.forEach(input => {
-                if (input === checkbox) return;
-                const valIsOnline = input.value === 'None / Prefer online';
-                if (isOnlineOption && !valIsOnline) {
-                    input.checked = false;
-                } else if (!isOnlineOption && valIsOnline) {
-                    input.checked = false;
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                  <div
+                    class="h-full rounded-full transition-all duration-300 ${
+                      isTop
+                        ? "bg-emerald-500"
+                        : opt === "None / Prefer online"
+                        ? "bg-amber-400"
+                        : "bg-blue-500"
+                    }"
+                    style="width: ${pct}%"
+                  ></div>
+                </div>
+                ${
+                  votersList
+                    ? `<p class="text-[11px] text-slate-500 mt-1.5"><strong>Voted:</strong> ${votersList}</p>`
+                    : ""
                 }
-            });
-        };
+              </div>
+            `;
+          })
+          .join("");
 
-        // Compute tally and render Live Results
-        function renderResults() {
-            const total = allVotes.length;
-            document.getElementById('total-respondents').textContent = total;
-            document.getElementById('badge-count').textContent = total;
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-base font-bold text-slate-900">${poll.title}</h2>
+              <span class="text-xs font-medium text-slate-500">
+                ${allVotes.length} total respondent${allVotes.length === 1 ? "" : "s"}
+              </span>
+            </div>
+            <div class="space-y-2.5">${rows}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
-            const resultsContainer = document.getElementById('results-container');
-            resultsContainer.innerHTML = POLLS.map(poll => {
-                // Count votes per option and record voter names
-                const counts = {};
-                const votersByOption = {};
-                poll.options.forEach(opt => {
-                    counts[opt] = 0;
-                    votersByOption[opt] = [];
-                });
+    // Banner helper
+    function showBanner(msg, type = "success") {
+      statusBanner.textContent = msg;
+      statusBanner.className = `mb-6 rounded-xl px-4 py-3 text-sm font-medium border ${
+        type === "success"
+          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+          : "bg-red-50 text-red-800 border-red-200"
+      }`;
+      statusBanner.classList.remove("hidden");
+      setTimeout(() => statusBanner.classList.add("hidden"), 5000);
+    }
 
-                allVotes.forEach(vote => {
-                    const selected = Array.isArray(vote[poll.id]) ? vote[poll.id] : [];
-                    selected.forEach(opt => {
-                        if (counts[opt] !== undefined) {
-                            counts[opt]++;
-                            votersByOption[opt].push(vote.name);
-                        }
-                    });
-                });
+    // Tabs
+    function switchTab(tab) {
+      if (tab === "vote") {
+        viewVote.classList.remove("hidden");
+        viewResults.classList.add("hidden");
+        tabVote.className =
+          "px-3.5 py-1.5 text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm";
+        tabResults.className =
+          "px-3.5 py-1.5 text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5";
+      } else {
+        viewVote.classList.add("hidden");
+        viewResults.classList.remove("hidden");
+        tabResults.className =
+          "px-3.5 py-1.5 text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm flex items-center gap-1.5";
+        tabVote.className =
+          "px-3.5 py-1.5 text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
+      }
+    }
 
-                const maxVotes = Math.max(0, ...Object.values(counts));
+    tabVote.addEventListener("click", () => switchTab("vote"));
+    tabResults.addEventListener("click", () => switchTab("results"));
 
-                return `
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900">${poll.title}</h3>
-                            ${maxVotes > 0
-                                ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Top choice: ${maxVotes} vote${maxVotes > 1 ? 's' : ''}</span>`
-                                : `<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">No votes yet</span>`
-                            }
-                        </div>
-                        <div class="space-y-4">
-                            ${poll.options.map(opt => {
-                                const count = counts[opt];
-                                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-                                const isTop = maxVotes > 0 && count === maxVotes;
-                                const voters = votersByOption[opt];
-                                return `
-                                    <div class="rounded-xl p-3 border ${isTop ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50/60 border-slate-100'}">
-                                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-xs sm:text-sm font-semibold ${isTop ? 'text-emerald-950' : 'text-slate-800'}">
-                                                    ${opt}
-                                                </span>
-                                                ${isTop ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">Top</span>` : ''}
-                                            </div>
-                                            <div class="text-xs sm:text-sm font-bold ${isTop ? 'text-emerald-700' : 'text-slate-600'} whitespace-nowrap">
-                                                ${count} <span class="font-normal text-slate-400">(${pct}%)</span>
-                                            </div>
-                                        </div>
-                                        <!-- Horizontal Progress Bar -->
-                                        <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
-                                            <div class="progress-bar-fill h-full rounded-full ${isTop ? 'bg-emerald-500' : 'bg-indigo-500'}" style="width: ${pct}%"></div>
-                                        </div>
-                                        <!-- Voter Names -->
-                                        ${voters.length > 0
-                                            ? `<div class="mt-2 flex flex-wrap gap-1.5">
-                                                ${voters.map(name => `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-white border border-slate-200 text-slate-600">${escapeHtml(name)}</span>`).join('')}
-                                               </div>`
-                                            : `<p class="mt-1.5 text-[11px] text-slate-400">No votes</p>`
-                                        }
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+    // Submit vote to Firestore
+    pollForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawName = voterNameInput.value.trim();
+      if (!rawName) return;
 
-            // Render Comments
-            const commentsList = document.getElementById('comments-list');
-            const commentsWithVotes = allVotes.filter(v => v.comment && v.comment.trim().length > 0);
-            if (commentsWithVotes.length === 0) {
-                commentsList.innerHTML = `<p class="text-sm text-slate-400 italic">No comments or clash notes yet.</p>`;
-            } else {
-                commentsList.innerHTML = commentsWithVotes
-                    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
-                    .map(v => `
-                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-xs font-bold text-slate-900">${escapeHtml(v.name)}</span>
-                                <span class="text-[11px] text-slate-400">${v.updatedAt ? formatTimeAgo(v.updatedAt) : ''}</span>
-                            </div>
-                            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(v.comment)}</p>
-                        </div>
-                    `).join('');
-            }
-        }
+      // Normalize name into a safe document ID so resubmitting updates their vote
+      const docId = rawName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
 
-        // ==================== TAB SWITCHING ====================
-        window.switchTab = function(tab) {
-            const voteView = document.getElementById('view-vote');
-            const resultsView = document.getElementById('view-results');
-            const tabVote = document.getElementById('tab-vote');
-            const tabResults = document.getElementById('tab-results');
+      const payload = {
+        name: rawName,
+        updatedAt: serverTimestamp(),
+      };
 
-            if (tab === 'vote') {
-                voteView.classList.remove('hidden');
-                resultsView.classList.add('hidden');
-                tabVote.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm";
-                tabResults.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 text-slate-600 hover:text-slate-900 flex items-center gap-1.5";
-            } else {
-                voteView.classList.add('hidden');
-                resultsView.classList.remove('hidden');
-                tabResults.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 bg-white text-indigo-600 shadow-sm flex items-center gap-1.5";
-                tabVote.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 text-slate-600 hover:text-slate-900";
-                renderResults();
-            }
-        };
+      let totalSelected = 0;
+      POLLS.forEach((poll) => {
+        const checked = Array.from(
+          pollForm.querySelectorAll(`input[name="${poll.id}"]:checked`)
+        ).map((el) => el.value);
+        payload[poll.id] = checked;
+        totalSelected += checked.length;
+      });
 
-        // ==================== FORM SUBMISSION ====================
-        window.handleVoteSubmit = async function(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('student-name');
-            const commentInput = document.getElementById('student-comment');
-            const submitBtn = document.getElementById('submit-btn');
+      if (totalSelected === 0) {
+        showBanner("Please select at least one time slot before submitting.", "error");
+        return;
+      }
 
-            const name = nameInput.value.trim();
-            if (!name) {
-                showToast('Please enter your name before submitting.', 'error');
-                nameInput.focus();
-                return;
-            }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
 
-            const dec25 = getCheckedValues('dec25');
-            const jan1 = getCheckedValues('jan1');
-            const jan15 = getCheckedValues('jan15');
+      try {
+        await setDoc(doc(db, "class_poll_votes", docId), payload);
+        showBanner(`Thanks, ${rawName}! Your availability has been saved.`);
+        switchTab("results");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error(err);
+        showBanner("Could not save vote. Please check Firestore rules or try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Availability";
+      }
+    });
 
-            if (dec25.length === 0 && jan1.length === 0 && jan15.length === 0) {
-                showToast('Please select at least one available slot.', 'error');
-                return;
-            }
-
-            const voteData = {
-                name: name,
-                comment: commentInput.value.trim(),
-                dec25: dec25,
-                jan1: jan1,
-                jan15: jan15,
-                updatedAt: Date.now()
-            };
-
-            // Normalize document ID by name so re-submitting updates their vote
-            const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('voter-' + Date.now());
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<span>Saving...</span>`;
-
-            try {
-                if (isFirebaseReady && db && currentUser) {
-                    const voteRef = doc(db, 'artifacts', appId, 'public', 'data', 'class_replacement_votes', docId);
-                    await setDoc(voteRef, voteData);
-                } else {
-                    // Fallback to in-memory state if Firebase isn't configured in environment
-                    const existingIdx = allVotes.findIndex(v => v.id === docId);
-                    if (existingIdx >= 0) {
-                        allVotes[existingIdx] = { id: docId, ...voteData };
-                    } else {
-                        allVotes.push({ id: docId, ...voteData });
-                    }
-                    renderResults();
-                }
-
-                showToast('Vote submitted! Switching to live results...', 'success');
-                setTimeout(() => {
-                    switchTab('results');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }, 400);
-            } catch (err) {
-                console.error('Error saving vote:', err);
-                showToast('Could not save vote. Please try again.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    <span>Update Vote</span>
-                `;
-            }
-        };
-
-        function getCheckedValues(pollId) {
-            return Array.from(document.querySelectorAll(`input[name="${pollId}"]:checked`)).map(el => el.value);
-        }
-
-        // ==================== COPY SUMMARY FOR LECTURER ====================
-        window.copyLecturerSummary = function() {
-            const total = allVotes.length;
-            let lines = [
-                `Hi Dr./Sir/Madam, here is the latest update from our class replacement availability poll (${total} respondent${total === 1 ? '' : 's'}):`,
-                ``
-            ];
-
-            POLLS.forEach(poll => {
-                const counts = {};
-                poll.options.forEach(opt => counts[opt] = 0);
-                allVotes.forEach(vote => {
-                    const selected = Array.isArray(vote[poll.id]) ? vote[poll.id] : [];
-                    selected.forEach(opt => {
-                        if (counts[opt] !== undefined) counts[opt]++;
-                    });
-                });
-
-                const maxVotes = Math.max(0, ...Object.values(counts));
-                const topOptions = Object.entries(counts)
-                    .filter(([_, c]) => c === maxVotes && maxVotes > 0)
-                    .map(([opt]) => opt);
-
-                lines.push(`*${poll.shortTitle} replacement:*`);
-                if (topOptions.length === 0) {
-                    lines.push(`- No votes yet`);
-                } else {
-                    lines.push(`- Top slot(s): ${topOptions.join(' / ')} (${maxVotes}/${total} votes)`);
-                }
-                lines.push(``);
-            });
-
-            const comments = allVotes.filter(v => v.comment && v.comment.trim());
-            if (comments.length > 0) {
-                lines.push(`*Notes from classmates:*`);
-                comments.forEach(v => lines.push(`- ${v.name}: ${v.comment.trim()}`));
-                lines.push(``);
-            }
-
-            lines.push(`Thank you!`);
-            const summaryText = lines.join('\n');
-
-            // Copy using document.execCommand('copy') for iframe compatibility
-            const textarea = document.createElement('textarea');
-            textarea.value = summaryText;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                const ok = document.execCommand('copy');
-                if (ok) {
-                    showToast('Summary copied! Ready to paste into WhatsApp.', 'success');
-                } else {
-                    showToast('Unable to copy automatically. Please try again.', 'error');
-                }
-            } catch (err) {
-                showToast('Unable to copy automatically.', 'error');
-            } finally {
-                document.body.removeChild(textarea);
-            }
-        };
-
-        // ==================== HELPERS ====================
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toast');
-            const inner = document.getElementById('toast-inner');
-            const msg = document.getElementById('toast-message');
-            msg.textContent = message;
-
-            if (type === 'success') {
-                inner.className = 'toast-animate flex items-center gap-2.5 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-emerald-600 max-w-[90vw]';
-            } else if (type === 'error') {
-                inner.className = 'toast-animate flex items-center gap-2.5 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-rose-600 max-w-[90vw]';
-            } else {
-                inner.className = 'toast-animate flex items-center gap-2.5 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900 max-w-[90vw]';
-            }
-
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3200);
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function formatTimeAgo(timestamp) {
-            const diffSec = Math.floor((Date.now() - timestamp) / 1000);
-            if (diffSec < 60) return 'just now';
-            const diffMin = Math.floor(diffSec / 60);
-            if (diffMin < 60) return `${diffMin}m ago`;
-            const diffHr = Math.floor(diffMin / 60);
-            if (diffHr < 24) return `${diffHr}h ago`;
-            return new Date(timestamp).toLocaleDateString();
-        }
-
-        function updateSyncStatus(text, colorClass) {
-            const el = document.getElementById('sync-status');
-            el.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass}"></span> ${text}`;
-        }
-
-        // ==================== FIREBASE INITIALIZATION ====================
-        async function initFirebase() {
-            try {
-                appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-                if (typeof __firebase_config === 'undefined') {
-                    updateSyncStatus('Offline preview mode (local session)', 'bg-amber-400');
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
-
-                // RULE 3: Auth BEFORE any Firestore query
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) {
-                    updateSyncStatus('Offline preview mode', 'bg-amber-400');
-                    return;
-                }
-
-                isFirebaseReady = true;
-                updateSyncStatus('Live sync active', 'bg-emerald-500');
-
-                // RULE 1 & RULE 2: Strict path, simple collection query without compound filters
-                const votesCol = collection(db, 'artifacts', appId, 'public', 'data', 'class_replacement_votes');
-                onSnapshot(
-                    votesCol,
-                    (snapshot) => {
-                        const list = [];
-                        snapshot.forEach(docSnap => {
-                            list.push({ id: docSnap.id, ...docSnap.data() });
-                        });
-                        allVotes = list;
-                        renderResults();
-                    },
-                    (error) => {
-                        console.error('Firestore listener error:', error);
-                        updateSyncStatus('Sync paused (permission/network)', 'bg-rose-500');
-                    }
-                );
-            } catch (error) {
-                console.error('Firebase init error:', error);
-                updateSyncStatus('Offline preview mode', 'bg-amber-400');
-            }
-        }
-
-        // Initialize UI on load
-        renderVoteForm();
+    // Listen for real-time updates from Firestore
+    onSnapshot(
+      votesRef,
+      (snapshot) => {
+        allVotes = snapshot.docs.map((d) => d.data());
+        syncStatus.className = "flex items-center gap-2 text-emerald-600";
+        syncStatus.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Live sync active (Firebase)</span>
+        `;
         renderResults();
-        initFirebase();
-    </script>
+      },
+      (err) => {
+        console.error(err);
+        syncStatus.className = "flex items-center gap-2 text-red-600";
+        syncStatus.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+          <span>Sync error — check Firestore rules</span>
+        `;
+      }
+    );
+
+    renderPollForm();
+    renderResults();
+  </script>
 </body>
 </html>
